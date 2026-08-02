@@ -24,7 +24,7 @@
 
         enableZmkStudio = true;
 
-        zephyrDepsHash = "sha256-sCIbjeRbmKivNQQB4O/E7Hd/1mwfhhLPQTPWE6vADco=";
+        zephyrDepsHash = "sha256-PmkVwB4k89ja7AdS1zyaJunM7J39aZuXPBD1eLc19jI=";
 
         meta = {
           description = "ZMK firmware";
@@ -38,7 +38,7 @@
         src = nixpkgs.lib.sourceFilesBySuffices self [ ".board" ".cmake" ".conf" ".defconfig" ".dts" ".dtsi" ".json" ".keymap" ".overlay" ".shield" ".yml" "_defconfig" ];
         board = "nice_nano@2.0.0/nrf52840/zmk";
         shield = "settings_reset";
-        zephyrDepsHash = "sha256-sCIbjeRbmKivNQQB4O/E7Hd/1mwfhhLPQTPWE6vADco=";
+        zephyrDepsHash = "sha256-PmkVwB4k89ja7AdS1zyaJunM7J39aZuXPBD1eLc19jI=";
       };
 
       flash = zmk-nix.packages.${system}.flash.override { inherit firmware; };
