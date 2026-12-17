@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Corne 5-Column Layout</title>
+<style>
+  @page { size: A4 landscape; margin: 8mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fff; color: #1a1a1a; padding: 8px; }
+  h1 { font-size: 16px; text-align: center; margin-bottom: 2px; font-weight: 700; }
+  .subtitle { text-align: center; font-size: 9px; color: #666; margin-bottom: 8px; }
+  .layer { margin-bottom: 8px; page-break-inside: avoid; }
+  .layer-header { font-size: 10px; font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  .layer-header .badge { background: #e8e8e8; border-radius: 3px; padding: 0px 5px; font-size: 8px; font-weight: 600; color: #555; }
+  .layer-header .badge.thumb { background: #dbeafe; color: #1e40af; }
+  .layer-header .badge.cond { background: #fce7f3; color: #9d174d; }
+  .layer-header .badge.toggle { background: #d1fae5; color: #065f46; }
+  .keyboard { display: flex; gap: 14px; justify-content: center; align-items: flex-start; }
+  .half { display: flex; flex-direction: column; gap: 2px; }
+  .row { display: flex; gap: 2px; }
+  .row.thumb { justify-content: flex-end; padding-top: 2px; }
+  .half.right .row.thumb { justify-content: flex-start; }
+  .key { width: 40px; height: 26px; border: 1px solid #ccc; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 8px; font-weight: 600; background: #fafafa; position: relative; }
+  .key.thumb { width: 38px; height: 24px; border-radius: 3px; background: #f0f0f0; }
+  .key .hold { font-size: 6px; color: #888; position: absolute; bottom: 1px; font-weight: 400; }
+  .key .tap { font-size: 8px; font-weight: 600; }
+  .key.mod { background: #eef2ff; border-color: #a5b4fc; }
+  .key.layer-tap { background: #f0fdf4; border-color: #86efac; }
+  .key.trans { background: #f9f9f9; border-color: #e5e5e5; color: #ccc; }
+  .key.none { background: #f3f3f3; border-color: #e0e0e0; color: #bbb; }
+  .key.danger { background: #fef2f2; border-color: #fca5a5; }
+  .key.media { background: #fffbeb; border-color: #fcd34d; }
+  .key.nav { background: #eff6ff; border-color: #93c5fd; }
+  .key.special { background: #fdf4ff; border-color: #d8b4fe; }
+  .split-gap { width: 10px; }
+  .combos { text-align: center; font-size: 8px; color: #666; margin-top: 1px; margin-bottom: 8px; }
+  .combos span { background: #f5f5f5; border-radius: 2px; padding: 0px 4px; margin: 0 2px; border: 1px solid #e0e0e0; }
+  .section { margin-bottom: 8px; }
+  .notes { font-size: 8px; color: #666; text-align: center; margin-top: 4px; }
+  .notes strong { color: #333; }
+  .two-col { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+  .two-col .layer { flex: 0 0 auto; }
+</style>
+</head>
+<body>
+
+<h1>Corne 5-Column ZMK Layout</h1>
+<div class="subtitle">nice!nano v2 &bull; nice!view &bull; ZMK Studio &bull; Homerow Mods (tap-preferred 200ms, idle 150ms, quick-tap 175ms)</div>
+
+<div class="combos">
+  Combos: <span>L + ; = '</span> <span>F + J = Caps Word</span> &nbsp;|&nbsp;
+  Conditional: <span>Hold Num + Sym = Manage layer</span>
+</div>
+
+<!-- BASE -->
+<div class="layer">
+  <div class="layer-header">Layer 0 &mdash; Base <span class="badge">default</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key"><span class="tap">Q</span></div>
+        <div class="key"><span class="tap">W</span></div>
+        <div class="key"><span class="tap">E</span></div>
+        <div class="key"><span class="tap">R</span></div>
+        <div class="key"><span class="tap">T</span></div>
+      </div>
+      <div class="row">
+        <div class="key mod"><span class="tap">A</span><span class="hold">LCTRL</span></div>
+        <div class="key mod"><span class="tap">S</span><span class="hold">LALT</span></div>
+        <div class="key mod"><span class="tap">D</span><span class="hold">LGUI</span></div>
+        <div class="key mod"><span class="tap">F</span><span class="hold">LSHFT</span></div>
+        <div class="key"><span class="tap">G</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">Z</span></div>
+        <div class="key"><span class="tap">X</span></div>
+        <div class="key"><span class="tap">C</span></div>
+        <div class="key"><span class="tap">V</span></div>
+        <div class="key"><span class="tap">B</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb layer-tap"><span class="tap">ESC</span><span class="hold">Media</span></div>
+        <div class="key thumb layer-tap"><span class="tap">BKS</span><span class="hold">Num</span></div>
+        <div class="key thumb layer-tap"><span class="tap">TAB</span><span class="hold">Nav</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key"><span class="tap">Y</span></div>
+        <div class="key"><span class="tap">U</span></div>
+        <div class="key"><span class="tap">I</span></div>
+        <div class="key"><span class="tap">O</span></div>
+        <div class="key"><span class="tap">P</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">H</span></div>
+        <div class="key mod"><span class="tap">J</span><span class="hold">LSHFT</span></div>
+        <div class="key mod"><span class="tap">K</span><span class="hold">RGUI</span></div>
+        <div class="key mod"><span class="tap">L</span><span class="hold">RALT</span></div>
+        <div class="key mod"><span class="tap">;</span><span class="hold">RCTRL</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">N</span></div>
+        <div class="key"><span class="tap">M</span></div>
+        <div class="key"><span class="tap">,</span></div>
+        <div class="key"><span class="tap">.</span></div>
+        <div class="key"><span class="tap">/</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb"><span class="tap">ENT</span></div>
+        <div class="key thumb layer-tap"><span class="tap">SPC</span><span class="hold">Sym</span></div>
+        <div class="key thumb"><span class="tap">DEL</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUMBER -->
+<div class="layer">
+  <div class="layer-header">Layer 1 &mdash; Number <span class="badge thumb">hold left mid thumb</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key"><span class="tap">F1</span></div>
+        <div class="key"><span class="tap">F2</span></div>
+        <div class="key"><span class="tap">F3</span></div>
+        <div class="key"><span class="tap">F4</span></div>
+        <div class="key"><span class="tap">F5</span></div>
+      </div>
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">F6</span></div>
+        <div class="key"><span class="tap">F7</span></div>
+        <div class="key"><span class="tap">F8</span></div>
+        <div class="key"><span class="tap">F9</span></div>
+        <div class="key"><span class="tap">F10</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb"><span class="tap">F11</span></div>
+        <div class="key thumb trans"><span class="tap">&bull;</span></div>
+        <div class="key thumb"><span class="tap">F12</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key"><span class="tap">7</span></div>
+        <div class="key"><span class="tap">8</span></div>
+        <div class="key"><span class="tap">9</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">+</span></div>
+        <div class="key"><span class="tap">4</span></div>
+        <div class="key"><span class="tap">5</span></div>
+        <div class="key"><span class="tap">6</span></div>
+        <div class="key"><span class="tap">-</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">*</span></div>
+        <div class="key"><span class="tap">1</span></div>
+        <div class="key"><span class="tap">2</span></div>
+        <div class="key"><span class="tap">3</span></div>
+        <div class="key"><span class="tap">/</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb"><span class="tap">=</span></div>
+        <div class="key thumb"><span class="tap">0</span></div>
+        <div class="key thumb"><span class="tap">.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYMBOL -->
+<div class="layer">
+  <div class="layer-header">Layer 2 &mdash; Symbol <span class="badge thumb">hold right mid thumb</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key"><span class="tap">!</span></div>
+        <div class="key"><span class="tap">@</span></div>
+        <div class="key"><span class="tap">#</span></div>
+        <div class="key"><span class="tap">$</span></div>
+        <div class="key"><span class="tap">%</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">{</span></div>
+        <div class="key"><span class="tap">(</span></div>
+        <div class="key"><span class="tap">[</span></div>
+        <div class="key"><span class="tap">_</span></div>
+        <div class="key"><span class="tap">-</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">\</span></div>
+        <div class="key"><span class="tap">|</span></div>
+        <div class="key"><span class="tap">&lt;</span></div>
+        <div class="key"><span class="tap">&gt;</span></div>
+        <div class="key"><span class="tap">'</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key"><span class="tap">^</span></div>
+        <div class="key"><span class="tap">&amp;</span></div>
+        <div class="key"><span class="tap">*</span></div>
+        <div class="key"><span class="tap">`</span></div>
+        <div class="key"><span class="tap">~</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">=</span></div>
+        <div class="key"><span class="tap">+</span></div>
+        <div class="key"><span class="tap">]</span></div>
+        <div class="key"><span class="tap">)</span></div>
+        <div class="key"><span class="tap">}</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">"</span></div>
+        <div class="key"><span class="tap">:</span></div>
+        <div class="key"><span class="tap">;</span></div>
+        <div class="key"><span class="tap">?</span></div>
+        <div class="key"><span class="tap">/</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&bull;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="layer">
+  <div class="layer-header">Layer 3 &mdash; Nav <span class="badge thumb">hold left inner thumb</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key nav"><span class="tap">Undo</span></div>
+        <div class="key nav"><span class="tap">Cut</span></div>
+        <div class="key nav"><span class="tap">Copy</span></div>
+        <div class="key nav"><span class="tap">Paste</span></div>
+        <div class="key nav"><span class="tap">Redo</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&bull;</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key nav"><span class="tap">Home</span></div>
+        <div class="key nav"><span class="tap">PgDn</span></div>
+        <div class="key nav"><span class="tap">PgUp</span></div>
+        <div class="key nav"><span class="tap">End</span></div>
+        <div class="key"><span class="tap">Ins</span></div>
+      </div>
+      <div class="row">
+        <div class="key nav"><span class="tap">&larr;</span></div>
+        <div class="key nav"><span class="tap">&darr;</span></div>
+        <div class="key nav"><span class="tap">&uarr;</span></div>
+        <div class="key nav"><span class="tap">&rarr;</span></div>
+        <div class="key"><span class="tap">Del</span></div>
+      </div>
+      <div class="row">
+        <div class="key nav"><span class="tap">W&larr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key nav"><span class="tap">W&rarr;</span></div>
+        <div class="key"><span class="tap">PrtSc</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIA -->
+<div class="layer">
+  <div class="layer-header">Layer 4 &mdash; Media <span class="badge thumb">hold left outer thumb</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb trans"><span class="tap">&bull;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key special"><span class="tap">Studio</span></div>
+        <div class="key media"><span class="tap">Bri-</span></div>
+        <div class="key media"><span class="tap">Bri+</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key media"><span class="tap">Prev</span></div>
+        <div class="key media"><span class="tap">Vol-</span></div>
+        <div class="key media"><span class="tap">Vol+</span></div>
+        <div class="key media"><span class="tap">Next</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row">
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+        <div class="key trans"><span class="tap">&darr;</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb trans"><span class="tap">&darr;</span></div>
+        <div class="key thumb media"><span class="tap">Play</span></div>
+        <div class="key thumb media"><span class="tap">Mute</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGE -->
+<div class="layer">
+  <div class="layer-header">Layer 5 &mdash; Manage <span class="badge cond">hold Num + Sym</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key danger"><span class="tap">BT Clr</span></div>
+        <div class="key danger"><span class="tap">BT All</span></div>
+        <div class="key"><span class="tap">OutTg</span></div>
+        <div class="key danger"><span class="tap">Reset</span></div>
+        <div class="key danger"><span class="tap">Boot</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">BT 0</span></div>
+        <div class="key"><span class="tap">BT 1</span></div>
+        <div class="key"><span class="tap">BT 2</span></div>
+        <div class="key"><span class="tap">BT 3</span></div>
+        <div class="key"><span class="tap">BT 4</span></div>
+      </div>
+      <div class="row">
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb none"><span class="tap">&times;</span></div>
+        <div class="key thumb none"><span class="tap">&bull;</span></div>
+        <div class="key thumb none"><span class="tap">&times;</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key danger"><span class="tap">Boot</span></div>
+        <div class="key danger"><span class="tap">Reset</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key danger"><span class="tap">S.Off</span></div>
+      </div>
+      <div class="row">
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+      </div>
+      <div class="row">
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key none"><span class="tap">&times;</span></div>
+        <div class="key special"><span class="tap">Game</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb none"><span class="tap">&times;</span></div>
+        <div class="key thumb none"><span class="tap">&bull;</span></div>
+        <div class="key thumb none"><span class="tap">&times;</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAMING -->
+<div class="layer">
+  <div class="layer-header">Layer 6 &mdash; Game <span class="badge toggle">toggle from Manage</span></div>
+  <div class="keyboard">
+    <div class="half left">
+      <div class="row">
+        <div class="key"><span class="tap">Q</span></div>
+        <div class="key"><span class="tap">W</span></div>
+        <div class="key"><span class="tap">E</span></div>
+        <div class="key"><span class="tap">R</span></div>
+        <div class="key"><span class="tap">T</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">A</span></div>
+        <div class="key"><span class="tap">S</span></div>
+        <div class="key"><span class="tap">D</span></div>
+        <div class="key"><span class="tap">F</span></div>
+        <div class="key"><span class="tap">G</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">LCtrl</span></div>
+        <div class="key"><span class="tap">X</span></div>
+        <div class="key"><span class="tap">C</span></div>
+        <div class="key"><span class="tap">V</span></div>
+        <div class="key"><span class="tap">B</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb"><span class="tap">LShft</span></div>
+        <div class="key thumb"><span class="tap">SPC</span></div>
+        <div class="key thumb"><span class="tap">TAB</span></div>
+      </div>
+    </div>
+    <div class="split-gap"></div>
+    <div class="half right">
+      <div class="row">
+        <div class="key"><span class="tap">Y</span></div>
+        <div class="key"><span class="tap">U</span></div>
+        <div class="key"><span class="tap">I</span></div>
+        <div class="key"><span class="tap">O</span></div>
+        <div class="key"><span class="tap">P</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">H</span></div>
+        <div class="key"><span class="tap">J</span></div>
+        <div class="key"><span class="tap">K</span></div>
+        <div class="key"><span class="tap">L</span></div>
+        <div class="key"><span class="tap">;</span></div>
+      </div>
+      <div class="row">
+        <div class="key"><span class="tap">N</span></div>
+        <div class="key"><span class="tap">M</span></div>
+        <div class="key"><span class="tap">,</span></div>
+        <div class="key"><span class="tap">.</span></div>
+        <div class="key special"><span class="tap">Exit</span></div>
+      </div>
+      <div class="row thumb">
+        <div class="key thumb"><span class="tap">ENT</span></div>
+        <div class="key thumb"><span class="tap">BKS</span></div>
+        <div class="key thumb"><span class="tap">LAlt</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <strong>&darr;</strong> = transparent (falls through to base) &nbsp;&bull;&nbsp;
+  <strong>&times;</strong> = disabled (no output) &nbsp;&bull;&nbsp;
+  <strong>&bull;</strong> = held key &nbsp;&bull;&nbsp;
+  All keycodes are US ANSI &mdash; set OS input to US layout
+</div>
+
+</body>
+</html>
